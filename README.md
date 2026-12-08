@@ -27,18 +27,18 @@ vítima) e **impasses** (esgotamento de recurso e recuperação matando processo
 
 Requisitos: Python 3.8+ (sem bibliotecas externas). 
 ```bash
-python3 simulador.py cenarios/reserva_inflada.json
-python3 simulador.py cenarios/aposta_falha.json --detalhar oom_score            # log tick a tick
-python3 simulador.py cenarios/aposta_falha.json --semente 7                     # muda o sorteio
-python3 simulador.py cenarios/sobrecarga_progressiva.json --detalhar oom_score
-python3 simulador.py cenarios/pico_concorrencia.json --detalhar mais_recente
-python3 simulador.py cenarios/prioridades_oom.json --detalhar oom_score
+python3 simulador.py cenario/reserva_inflada.json
+python3 simulador.py cenario/aposta_falha.json --detalhar oom_score            # log tick a tick
+python3 simulador.py cenario/aposta_falha.json --semente 7                     # muda o sorteio
+python3 simulador.py cenario/sobrecarga_progressiva.json --detalhar oom_score
+python3 simulador.py cenario/pico_concorrencia.json --detalhar mais_recente
+python3 simulador.py cenario/prioridades_oom.json --detalhar oom_score
 ```
 
 Gráfico opcional (precisa de `pip install matplotlib`):
 
 ```bash
-python3 grafico.py cenarios/aposta_falha.json oom_score
+python3 grafico.py cenario/aposta_falha.json oom_score
 ```
 
 ## Formato de entrada (JSON)
