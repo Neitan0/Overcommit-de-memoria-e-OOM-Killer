@@ -1,0 +1,34 @@
+====================================================================================================
+CENÁRIO: A aposta falha: banco crítico, navegador, programa com vazamento e 3 workers
+RAM: 2048 MB
+6 processos
+soma das reservas: 5100 MB (249% da RAM) 
+soma do uso real final: 4000 MB (195% da RAM)
+====================================================================================================
+Configuração                         Aceit Recus Concl Mortos  Travou  Reserv%  Perdido Crít.perd
+----------------------------------------------------------------------------------------------------
+Estrito (sem overcommit)                 3     3     3      0     não       88        0         0
+Liberado, SEM OOM Killer                 6     0     0      0     SIM      234       19         1
+Heurístico + OOM: maior uso              6     0     4      2     não      234       13         1
+Heurístico + OOM: mais recente           6     0     3      3     não      234        9         0
+Heurístico + OOM: aleatório              6     0     2      4     não      234       32         1
+Heurístico + OOM: oom_score              6     0     5      1     não      234        4         0
+
+Legenda: Reserv% = pico de memória virtual reservada / RAM
+Perdido = ticks de CPU gastos por processos mortos 
+Crít.perd = processos críticos (adj <= -500) perdidos
+
+LOG DETALHADO: Heurístico + OOM: oom_score
+----------------------------------------------------------------------------------------------------
+[t=00] ACEITO   postgres: reservou 1200 MB (RAM ainda vazia: só reserva de endereços)
+[t=01] ACEITO   navegador: reservou 1000 MB (RAM ainda vazia: só reserva de endereços)
+[t=02] ACEITO   vazamento: reservou 2000 MB (RAM ainda vazia: só reserva de endereços)
+[t=03] ACEITO   worker1: reservou 300 MB (RAM ainda vazia: só reserva de endereços)
+[t=05] ACEITO   worker2: reservou 300 MB (RAM ainda vazia: só reserva de endereços)
+[t=05] OOM      RAM 2100 MB > 2048 MB. Vítima: vazamento (maior oom_score (292))
+[t=07] ACEITO   worker3: reservou 300 MB (RAM ainda vazia: só reserva de endereços)
+[t=12] CONCLUIU worker1: terminou e liberou a memória
+[t=14] CONCLUIU worker2: terminou e liberou a memória
+[t=15] CONCLUIU navegador: terminou e liberou a memória
+[t=16] CONCLUIU worker3: terminou e liberou a memória
+[t=19] CONCLUIU postgres: terminou e liberou a memória
