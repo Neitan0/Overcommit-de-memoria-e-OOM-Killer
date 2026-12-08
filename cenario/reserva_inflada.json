@@ -1,0 +1,86 @@
+{
+  "descricao": "Reservas infladas: 10 workers reservam 512 MB mas usam só 150 MB cada",
+  "ram_mb": 2048,
+  "processos": [
+    {
+      "nome": "web1",
+      "chegada": 0,
+      "reservado_mb": 512,
+      "uso_final_mb": 150,
+      "crescimento_mb": 50,
+      "duracao": 8
+    },
+    {
+      "nome": "web2",
+      "chegada": 0,
+      "reservado_mb": 512,
+      "uso_final_mb": 150,
+      "crescimento_mb": 50,
+      "duracao": 8
+    },
+    {
+      "nome": "web3",
+      "chegada": 1,
+      "reservado_mb": 512,
+      "uso_final_mb": 150,
+      "crescimento_mb": 50,
+      "duracao": 8
+    },
+    {
+      "nome": "web4",
+      "chegada": 1,
+      "reservado_mb": 512,
+      "uso_final_mb": 150,
+      "crescimento_mb": 50,
+      "duracao": 8
+    },
+    {
+      "nome": "web5",
+      "chegada": 2,
+      "reservado_mb": 512,
+      "uso_final_mb": 150,
+      "crescimento_mb": 50,
+      "duracao": 8
+    },
+    {
+      "nome": "web6",
+      "chegada": 2,
+      "reservado_mb": 512,
+      "uso_final_mb": 150,
+      "crescimento_mb": 50,
+      "duracao": 8
+    },
+    {
+      "nome": "web7",
+      "chegada": 3,
+      "reservado_mb": 512,
+      "uso_final_mb": 150,
+      "crescimento_mb": 50,
+      "duracao": 8
+    },
+    {
+      "nome": "web8",
+      "chegada": 3,
+      "reservado_mb": 512,
+      "uso_final_mb": 150,
+      "crescimento_mb": 50,
+      "duracao": 8
+    },
+    {
+      "nome": "web9",
+      "chegada": 4,
+      "reservado_mb": 512,
+      "uso_final_mb": 150,
+      "crescimento_mb": 50,
+      "duracao": 8
+    },
+    {
+      "nome": "web10",
+      "chegada": 4,
+      "reservado_mb": 512,
+      "uso_final_mb": 150,
+      "crescimento_mb": 50,
+      "duracao": 8
+    }
+  ]
+}

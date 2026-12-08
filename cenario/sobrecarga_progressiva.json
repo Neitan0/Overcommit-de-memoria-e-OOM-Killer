@@ -1,0 +1,64 @@
+{
+  "descricao": "Sobrecarga progressiva: processos chegam em momentos diferentes e aumentam gradualmente o uso de RAM",
+  "ram_mb": 2048,
+  "processos": [
+
+    {
+      "nome": "banco", 
+      "chegada": 0,
+      "reservado_mb": 1100, 
+      "uso_final_mb": 850, 
+      "crescimento_mb": 85, 
+      "duracao": 22, 
+      "oom_score_adj": -700
+    },
+
+    {
+      "nome": "aplicacao", 
+      "chegada": 1, 
+      "reservado_mb": 900,
+       "uso_final_mb": 650, 
+      "crescimento_mb": 65, 
+      "duracao": 20, 
+      "oom_score_adj": -300},
+
+    {
+      "nome": "worker01", 
+      "chegada": 2, 
+      "reservado_mb": 500, 
+      "uso_final_mb": 350, 
+      "crescimento_mb": 35, 
+      "duracao": 14
+    },
+    {
+      "nome": "worker02", 
+      "chegada": 4, 
+      "reservado_mb": 500, 
+      "uso_final_mb": 350, 
+      "crescimento_mb": 35, 
+      "duracao": 14},
+    {
+      "nome": "worker03", 
+      "chegada": 6, 
+      "reservado_mb": 500, 
+      "uso_final_mb": 350, 
+      "crescimento_mb": 35, 
+      "duracao": 14},
+    {
+      "nome": "cache", 
+      "chegada": 8, 
+      "reservado_mb": 700, 
+      "uso_final_mb": 500, 
+      "crescimento_mb": 50, 
+      "duracao": 16, 
+      "oom_score_adj": 200},
+    {
+      "nome": "vazamento", 
+      "chegada": 3, 
+      "reservado_mb": 1700, 
+      "uso_final_mb": 1400, 
+      "crescimento_mb": 100, 
+      "duracao": 30, 
+      "oom_score_adj": 300}
+  ]
+}

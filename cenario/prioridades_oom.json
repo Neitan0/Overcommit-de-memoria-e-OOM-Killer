@@ -1,0 +1,60 @@
+{
+  "descricao": "Prioridades de processos: servicos essenciais protegidos e tarefas descartaveis com maior prioridade para encerramento",
+  "ram_mb": 2048,
+  "processos": [
+    {
+      "nome": "banco_essencial", 
+      "chegada": 0, 
+      "reservado_mb": 1100, 
+      "uso_final_mb": 700, 
+      "crescimento_mb": 100, 
+      "duracao": 18, 
+      "oom_score_adj": -900
+    },
+    {
+      "nome": "api_essencial", 
+      "chegada": 0, 
+      "reservado_mb": 900, 
+      "uso_final_mb": 500, 
+      "crescimento_mb": 100, 
+      "duracao": 18, 
+      "oom_score_adj": -700
+    },
+    {
+      "nome": "navegador", 
+      "chegada": 1, 
+      "reservado_mb": 1000, 
+      "uso_final_mb": 850, 
+      "crescimento_mb": 170, 
+      "duracao": 14, 
+      "oom_score_adj": 300
+    },
+    {
+      "nome": "renderizacao", 
+      "chegada": 1, 
+      "reservado_mb": 1000, 
+      "uso_final_mb": 900, 
+      "crescimento_mb": 180, 
+      "duracao": 12, 
+      "oom_score_adj": 500
+    },
+    {
+      "nome": "cache_descartavel", 
+      "chegada": 2, 
+      "reservado_mb": 900, 
+      "uso_final_mb": 700, 
+      "crescimento_mb": 140, 
+      "duracao": 10, 
+      "oom_score_adj": 200
+    },
+    {
+      "nome": "worker", 
+      "chegada": 2, 
+      "reservado_mb": 600, 
+      "uso_final_mb": 500, 
+      "crescimento_mb": 100, 
+      "duracao": 9, 
+      "oom_score_adj": 100
+    }
+  ]
+}

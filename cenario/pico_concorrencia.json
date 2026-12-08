@@ -1,0 +1,86 @@
+{
+  "descricao": "Pico de concorrencia: processos heterogeneos iniciam juntos e geram uma pressao brusca sobre a RAM",
+  "ram_mb": 2048,
+  "processos": [
+    {
+      "nome": "compilador",
+      "chegada": 0,
+      "reservado_mb": 900,
+      "uso_final_mb": 700,
+      "crescimento_mb": 350,
+      "duracao": 8
+    },
+    {
+      "nome": "analise_dados",
+      "chegada": 0,
+      "reservado_mb": 800,
+      "uso_final_mb": 600,
+      "crescimento_mb": 300,
+      "duracao": 8
+    },
+    {
+      "nome": "renderizacao",
+      "chegada": 0,
+      "reservado_mb": 700,
+      "uso_final_mb": 500,
+      "crescimento_mb": 250,
+      "duracao": 8
+    },
+    {
+      "nome": "indexador",
+      "chegada": 0,
+      "reservado_mb": 700,
+      "uso_final_mb": 450,
+      "crescimento_mb": 225,
+      "duracao": 8
+    },
+    {
+      "nome": "worker05",
+      "chegada": 0,
+      "reservado_mb": 500,
+      "uso_final_mb": 350,
+      "crescimento_mb": 175,
+      "duracao": 8
+    },
+    {
+      "nome": "worker06",
+      "chegada": 0,
+      "reservado_mb": 500,
+      "uso_final_mb": 300,
+      "crescimento_mb": 150,
+      "duracao": 8
+    },
+    {
+      "nome": "worker07",
+      "chegada": 1,
+      "reservado_mb": 400,
+      "uso_final_mb": 250,
+      "crescimento_mb": 125,
+      "duracao": 8
+    },
+    {
+      "nome": "worker08",
+      "chegada": 1,
+      "reservado_mb": 400,
+      "uso_final_mb": 200,
+      "crescimento_mb": 100,
+      "duracao": 8
+    },
+    {
+      "nome": "worker09",
+      "chegada": 1,
+      "reservado_mb": 300,
+      "uso_final_mb": 150,
+      "crescimento_mb": 75,
+      "duracao": 8
+    },
+    {
+      "nome": "worker10",
+      "chegada": 1,
+      "reservado_mb": 300,
+      "uso_final_mb": 100,
+      "crescimento_mb": 50,
+      "duracao": 8
+    }
+  ]
+}
