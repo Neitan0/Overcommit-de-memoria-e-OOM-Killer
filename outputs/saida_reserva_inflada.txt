@@ -1,0 +1,14 @@
+====================================================================================================
+CENÁRIO: Reservas infladas: 10 workers reservam 512 MB mas usam só 150 MB cada
+RAM: 2048 MB | 10 processos | soma das reservas: 5120 MB (250% da RAM) | soma do uso real final: 1500 MB (73% da RAM)
+====================================================================================================
+Configuração                         Aceit Recus Concl Mortos  Travou  Reserv%  Perdido Crít.perd
+-------------------------------------------------------------------------------------------------
+Estrito (sem overcommit)                 4     6     4      0     não      100        0         0
+Liberado, SEM OOM Killer                10     0    10      0     não      250        0         0
+Heurístico + OOM: maior uso             10     0    10      0     não      250        0         0
+Heurístico + OOM: mais recente          10     0    10      0     não      250        0         0
+Heurístico + OOM: aleatório             10     0    10      0     não      250        0         0
+Heurístico + OOM: oom_score             10     0    10      0     não      250        0         0
+
+Legenda: Reserv% = pico de memória virtual reservada / RAM | Perdido = ticks de CPU gastos por processos mortos | Crít.perd = processos críticos (adj <= -500) perdidos

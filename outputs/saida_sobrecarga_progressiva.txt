@@ -1,0 +1,31 @@
+====================================================================================================
+CENÁRIO: Sobrecarga progressiva: processos chegam em momentos diferentes e aumentam gradualmente o uso de RAM
+RAM: 2048 MB | 7 processos | soma das reservas: 5900 MB (288% da RAM) | soma do uso real final: 4450 MB (217% da RAM)
+====================================================================================================
+Configuração                         Aceit Recus Concl Mortos  Travou  Reserv%  Perdido Crít.perd
+-------------------------------------------------------------------------------------------------
+Estrito (sem overcommit)                 2     5     2      0     não       98        0         0
+Liberado, SEM OOM Killer                 7     0     0      0     SIM      254       32         1
+Heurístico + OOM: maior uso              7     0     4      3     não      254       31         1
+Heurístico + OOM: mais recente           7     0     3      4     não      264       14         0
+Heurístico + OOM: aleatório              7     0     4      3     não      254       30         1
+Heurístico + OOM: oom_score              7     0     3      4     não      254       24         0
+
+Legenda: Reserv% = pico de memória virtual reservada / RAM | Perdido = ticks de CPU gastos por processos mortos | Crít.perd = processos críticos (adj <= -500) perdidos
+
+LOG DETALHADO: Heurístico + OOM: oom_score
+----------------------------------------------------------------------------------------------------
+[t=00] ACEITO   banco: reservou 1100 MB (RAM ainda vazia: só reserva de endereços)
+[t=01] ACEITO   aplicacao: reservou 900 MB (RAM ainda vazia: só reserva de endereços)
+[t=02] ACEITO   worker01: reservou 500 MB (RAM ainda vazia: só reserva de endereços)
+[t=03] ACEITO   vazamento: reservou 1700 MB (RAM ainda vazia: só reserva de endereços)
+[t=04] ACEITO   worker02: reservou 500 MB (RAM ainda vazia: só reserva de endereços)
+[t=06] ACEITO   worker03: reservou 500 MB (RAM ainda vazia: só reserva de endereços)
+[t=07] OOM      RAM 2055 MB > 2048 MB. Vítima: vazamento (maior oom_score (544))
+[t=08] ACEITO   cache: reservou 700 MB (RAM ainda vazia: só reserva de endereços)
+[t=09] OOM      RAM 2165 MB > 2048 MB. Vítima: cache (maior oom_score (248))
+[t=09] OOM      RAM 2065 MB > 2048 MB. Vítima: worker01 (maior oom_score (136))
+[t=12] OOM      RAM 2060 MB > 2048 MB. Vítima: worker02 (maior oom_score (153))
+[t=19] CONCLUIU worker03: terminou e liberou a memória
+[t=20] CONCLUIU aplicacao: terminou e liberou a memória
+[t=21] CONCLUIU banco: terminou e liberou a memória

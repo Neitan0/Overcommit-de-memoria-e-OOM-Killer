@@ -1,0 +1,29 @@
+====================================================================================================
+CENÁRIO: Prioridades de processos: servicos essenciais protegidos e tarefas descartaveis com maior prioridade para encerramento
+RAM: 2048 MB | 6 processos | soma das reservas: 5500 MB (268% da RAM) | soma do uso real final: 4150 MB (202% da RAM)
+====================================================================================================
+Configuração                         Aceit Recus Concl Mortos  Travou  Reserv%  Perdido Crít.perd
+-------------------------------------------------------------------------------------------------
+Estrito (sem overcommit)                 2     4     2      0     não       98        0         0
+Liberado, SEM OOM Killer                 6     0     0      0     SIM      269       18         2
+Heurístico + OOM: maior uso              6     0     3      3     não      269       13         1
+Heurístico + OOM: mais recente           6     0     2      4     não      269       14         0
+Heurístico + OOM: aleatório              6     0     2      4     não      269       15         2
+Heurístico + OOM: oom_score              6     0     3      3     não      269       11         0
+
+Legenda: Reserv% = pico de memória virtual reservada / RAM | Perdido = ticks de CPU gastos por processos mortos | Crít.perd = processos críticos (adj <= -500) perdidos
+
+LOG DETALHADO: Heurístico + OOM: oom_score
+----------------------------------------------------------------------------------------------------
+[t=00] ACEITO   banco_essencial: reservou 1100 MB (RAM ainda vazia: só reserva de endereços)
+[t=00] ACEITO   api_essencial: reservou 900 MB (RAM ainda vazia: só reserva de endereços)
+[t=01] ACEITO   navegador: reservou 1000 MB (RAM ainda vazia: só reserva de endereços)
+[t=01] ACEITO   renderizacao: reservou 1000 MB (RAM ainda vazia: só reserva de endereços)
+[t=02] ACEITO   cache_descartavel: reservou 900 MB (RAM ainda vazia: só reserva de endereços)
+[t=02] ACEITO   worker: reservou 600 MB (RAM ainda vazia: só reserva de endereços)
+[t=03] OOM      RAM 2330 MB > 2048 MB. Vítima: renderizacao (maior oom_score (763))
+[t=04] OOM      RAM 2400 MB > 2048 MB. Vítima: navegador (maior oom_score (632))
+[t=05] OOM      RAM 2060 MB > 2048 MB. Vítima: cache_descartavel (maior oom_score (473))
+[t=10] CONCLUIU worker: terminou e liberou a memória
+[t=17] CONCLUIU banco_essencial: terminou e liberou a memória
+[t=17] CONCLUIU api_essencial: terminou e liberou a memória

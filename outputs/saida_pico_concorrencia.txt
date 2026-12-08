@@ -1,0 +1,37 @@
+====================================================================================================
+CENÁRIO: Pico de concorrencia: processos heterogeneos iniciam juntos e geram uma pressao brusca sobre a RAM
+RAM: 2048 MB | 10 processos | soma das reservas: 5500 MB (268% da RAM) | soma do uso real final: 3600 MB (175% da RAM)
+====================================================================================================
+Configuração                         Aceit Recus Concl Mortos  Travou  Reserv%  Perdido Crít.perd
+-------------------------------------------------------------------------------------------------
+Estrito (sem overcommit)                 3     7     3      0     não       98        0         0
+Liberado, SEM OOM Killer                10     0     0      0     SIM      269       16         0
+Heurístico + OOM: maior uso             10     0     7      3     não      269        7         0
+Heurístico + OOM: mais recente          10     0     3      7     não      269       10         0
+Heurístico + OOM: aleatório             10     0     6      4     não      269        9         0
+Heurístico + OOM: oom_score             10     0     7      3     não      269        7         0
+
+Legenda: Reserv% = pico de memória virtual reservada / RAM | Perdido = ticks de CPU gastos por processos mortos | Crít.perd = processos críticos (adj <= -500) perdidos
+
+LOG DETALHADO: Heurístico + OOM: mais recente
+----------------------------------------------------------------------------------------------------
+[t=00] ACEITO   compilador: reservou 900 MB (RAM ainda vazia: só reserva de endereços)
+[t=00] ACEITO   analise_dados: reservou 800 MB (RAM ainda vazia: só reserva de endereços)
+[t=00] ACEITO   renderizacao: reservou 700 MB (RAM ainda vazia: só reserva de endereços)
+[t=00] ACEITO   indexador: reservou 700 MB (RAM ainda vazia: só reserva de endereços)
+[t=00] ACEITO   worker05: reservou 500 MB (RAM ainda vazia: só reserva de endereços)
+[t=00] ACEITO   worker06: reservou 500 MB (RAM ainda vazia: só reserva de endereços)
+[t=01] ACEITO   worker07: reservou 400 MB (RAM ainda vazia: só reserva de endereços)
+[t=01] ACEITO   worker08: reservou 400 MB (RAM ainda vazia: só reserva de endereços)
+[t=01] ACEITO   worker09: reservou 300 MB (RAM ainda vazia: só reserva de endereços)
+[t=01] ACEITO   worker10: reservou 300 MB (RAM ainda vazia: só reserva de endereços)
+[t=01] OOM      RAM 3250 MB > 2048 MB. Vítima: worker10 (mais recente (iniciou no tick 1))
+[t=01] OOM      RAM 3200 MB > 2048 MB. Vítima: worker09 (mais recente (iniciou no tick 1))
+[t=01] OOM      RAM 3125 MB > 2048 MB. Vítima: worker08 (mais recente (iniciou no tick 1))
+[t=01] OOM      RAM 3025 MB > 2048 MB. Vítima: worker07 (mais recente (iniciou no tick 1))
+[t=01] OOM      RAM 2900 MB > 2048 MB. Vítima: worker06 (mais recente (iniciou no tick 0))
+[t=01] OOM      RAM 2600 MB > 2048 MB. Vítima: worker05 (mais recente (iniciou no tick 0))
+[t=01] OOM      RAM 2250 MB > 2048 MB. Vítima: indexador (mais recente (iniciou no tick 0))
+[t=07] CONCLUIU compilador: terminou e liberou a memória
+[t=07] CONCLUIU analise_dados: terminou e liberou a memória
+[t=07] CONCLUIU renderizacao: terminou e liberou a memória
