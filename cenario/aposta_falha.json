@@ -1,0 +1,55 @@
+{
+  "descricao": "A aposta falha: banco crítico, navegador, programa com vazamento e 3 workers",
+  "ram_mb": 2048,
+  "processos": [
+    {
+      "nome": "postgres",
+      "chegada": 0,
+      "reservado_mb": 1200,
+      "uso_final_mb": 800,
+      "crescimento_mb": 200,
+      "duracao": 20,
+      "oom_score_adj": -900
+    },
+    {
+      "nome": "navegador",
+      "chegada": 1,
+      "reservado_mb": 1000,
+      "uso_final_mb": 600,
+      "crescimento_mb": 100,
+      "duracao": 15
+    },
+    {
+      "nome": "vazamento",
+      "chegada": 2,
+      "reservado_mb": 2000,
+      "uso_final_mb": 2000,
+      "crescimento_mb": 150,
+      "duracao": 25
+    },
+    {
+      "nome": "worker1",
+      "chegada": 3,
+      "reservado_mb": 300,
+      "uso_final_mb": 200,
+      "crescimento_mb": 50,
+      "duracao": 10
+    },
+    {
+      "nome": "worker2",
+      "chegada": 5,
+      "reservado_mb": 300,
+      "uso_final_mb": 200,
+      "crescimento_mb": 50,
+      "duracao": 10
+    },
+    {
+      "nome": "worker3",
+      "chegada": 7,
+      "reservado_mb": 300,
+      "uso_final_mb": 200,
+      "crescimento_mb": 50,
+      "duracao": 10
+    }
+  ]
+}
