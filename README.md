@@ -4,6 +4,8 @@ Trabalho Final de Sistemas Operacionais, IFCE Maracanaú.
 
 Equipe: Livia Leite, Natanael Nogueira e Renan de França
 
+Slides: https://docs.google.com/presentation/d/1zW8qgw98qXlSSu0_Yhx9JY66Lpu89l2sM1TGgUTmF8Q/edit?usp=sharing
+
 ## O que o simulador mostra
 
 Um programa que faz `malloc()` só **reserva endereços virtuais**. A RAM física
